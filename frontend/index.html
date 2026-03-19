@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tratador de Cidades - IBGE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <main class="container">
+      <section class="card">
+        <h1>Tratador de Cidades</h1>
+        <p class="subtitle">Valide, corrija e deduplique cidades com a base oficial do IBGE.</p>
+
+        <form id="upload-form">
+          <label for="file-input" class="label">Arquivo Excel (.xlsx)</label>
+          <input id="file-input" class="file-input-hidden" type="file" accept=".xlsx" required />
+          <label id="file-drop" for="file-input" class="file-drop-zone" tabindex="0">
+            <span class="file-drop-title">Clique para selecionar seu arquivo</span>
+            <span class="file-drop-name" id="file-name">Nenhum arquivo escolhido</span>
+          </label>
+          <button id="process-btn" type="submit">Processar</button>
+        </form>
+
+        <div id="upload-progress" class="upload-progress hidden">
+          <div class="upload-progress-bar" id="upload-progress-bar"></div>
+        </div>
+        <p id="upload-progress-text" class="status hidden">Enviando arquivo...</p>
+
+        <div class="progress-wrapper hidden" id="progress-wrapper">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p id="status-text" class="status">Aguardando...</p>
+        </div>
+
+        <div id="stats" class="stats hidden"></div>
+
+        <a id="download-link" class="download-link hidden" href="#">Baixar Excel tratado</a>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
